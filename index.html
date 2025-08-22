@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Administración de Empresas Turísticas y Hoteleras</title>
+<meta name="description" content="Programa articulado por ciclos: Técnico, Tecnólogo y Profesional en Turismo y Hotelería. Bogotá D.C. y virtual (sujeto a registro calificado)."/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#0b1220; --card:#0f172a80; --border:#1f2a44; --text:#e5e7eb; --muted:#9aa3b2; --primary:#38bdf8; --secondary:#818cf8; --accent:#f59e0b; --ok:#10b981; --shadow: 0 20px 60px rgba(0,0,0,.45); --radius:20px; } *{box-sizing:border-box} html,body{height:100%} body{margin:0;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:radial-gradient(1200px 1200px at 10% 10%,rgba(56,189,248,.15),transparent 60%),radial-gradient(1200px 1200px at 90% 20%,rgba(129,140,248,.18),transparent 60%),radial-gradient(1400px 1000px at 50% 100%,rgba(245,158,11,.12),transparent 60%),var(--bg);} a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
+.nav{position:fixed;inset:18px 18px auto 18px;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 14px;background:linear-gradient(180deg,#0f172a88,#0f172acc);backdrop-filter: blur(10px);border:1px solid #1f2a44;border-radius:16px;box-shadow:var(--shadow)} .brand{font-weight:800;letter-spacing:.3px;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;color:transparent} .nav a{padding:8px 12px;border-radius:12px;border:1px solid transparent;font-weight:600;color:#dbe3f1;opacity:.9} .nav a:hover,.nav a.active{border-color:#2b3552;background:#0b1220} .spacer{flex:1} .audio{display:flex;align-items:center;gap:8px}
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;overflow:hidden} .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.02) saturate(1.15) brightness(.85)} .scrim{position:absolute;inset:0;background:radial-gradient(1000px 600px at 20% 20%,rgba(7,13,25,.0),rgba(7,13,25,.35) 60%),linear-gradient(180deg,rgba(7,12,24,.55),rgba(7,12,24,.85))} .hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:8vh 24px;text-align:center} .kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;font-size:.82rem} .title{font-size:clamp(28px,5.2vw,60px);line-height:1.05;margin:.6rem 0 1rem 0;font-weight:800} .title .grad{background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent} .subtitle{max-width:900px;margin:0 auto 26px auto;color:#c8d2e4;font-size:clamp(16px,1.5vw,20px)} .cta{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;border:1px solid #2b3552;background:linear-gradient(180deg,#18243d,#121a2d);color:#eaf2ff;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .06s ease, box-shadow .2s} .cta:hover{transform:translateY(-1px);box-shadow:0 16px 36px rgba(0,0,0,.45)} main{max-width:1200px;margin:0 auto;padding:60px 24px} section.panel{margin:26px 0 64px 0} .card{background:linear-gradient(180deg,rgba(19,29,51,.6),rgba(13,19,34,.6));backdrop-filter: blur(10px);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden} .card-header{display:grid;grid-template-columns: 1.2fr 1fr;gap:24px;align-items:center;padding:26px} .card-header h2{margin:0;font-size:clamp(22px,2.6vw,34px)} .meta{display:flex;flex-wrap:wrap;gap:10px} .meta .pill{border:1px solid #2a3551;color:#cfe6ff;border-radius:999px;padding:6px 10px;font-weight:600;font-size:.85rem} .media{position:relative;min-height:220px;border-left:1px solid #1a2340} .media img,.media video{width:100%;height:100%;object-fit:cover} .card-body{padding:0 26px 26px 26px} .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px} @media (max-width: 980px){.card-header{grid-template-columns:1fr}.grid{grid-template-columns:1fr}} h3{margin:18px 0 8px 0;font-size:clamp(18px,1.8vw,22px)} p{color:#d6deec} ul{margin:10px 0 0 0;padding:0;list-style:none} li{padding:6px 0 6px 28px;position:relative} li::before{content:"";position:absolute;left:6px;top:12px;width:10px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--secondary))} details{border:1px dashed #263556;border-radius:14px;padding:12px 14px;background:#0d162a} details+details{margin-top:10px} summary{cursor:pointer;font-weight:700} details[open]{border-style:solid} .dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40} .dot{width:10px;height:10px;border-radius:999px;background:#2a385c;border:1px solid #3a4972;box-shadow:inset 0 0 0 2px transparent;transition:transform .2s, box-shadow .2s} .dot.active{transform:scale(1.2);box-shadow:inset 0 0 0 2px var(--primary);background:linear-gradient(90deg,var(--primary),var(--secondary))} footer{max-width:1200px;margin:40px auto 80px auto;padding:0 24px;color:#cdd7ea} .closing{background:linear-gradient(180deg,rgba(19,29,51,.6),rgba(13,19,34,.6));backdrop-filter: blur(8px);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)} @media (prefers-reduced-motion: reduce){ .hero video{display:none} *{animation:none !important;transition:none !important} }
+.video-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 0 24px;
+}
+.video-container h2 {
+    margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Navegación principal">
+<span class="brand">Turismo & Hotelería</span>
+<a href="#tecnico" class="nav-link">Técnico</a>
+<a href="#tecnologo" class="nav-link">Tecnólogo</a>
+<a href="#profesional" class="nav-link">Profesional</a>
+<span class="spacer"></span>
+<div class="audio">
+<button id="musicBtn" title="Música de fondo" aria-pressed="false" style="border:1px solid #2b3552;border-radius:12px;background:#0b1220;color:#eaf2ff;padding:8px 10px;font-weight:700">♫ Música</button>
+<audio id="bgm" loop>
+<source src="" type="audio/mpeg">
+</audio>
+</div>
+</nav>
+<header class="hero" aria-label="Presentación">
+<video playsinline autoplay muted loop poster="https://images.unsplash.com/photo-1503687661845-17e4c96c8df0?q=80&w=1400&auto=format&fit=crop">
+<source src="https://cdn.coverr.co/videos/coverr-beach-sunrise-0230/1080p.mp4" type="video/mp4">
+</video>
+<div class="scrim"></div>
+<div class="hero-inner">
+<div class="kicker">Programa articulado por ciclos propedéuticos</div>
+<h1 class="title">Administración de <span class="grad">Empresas Turísticas y Hoteleras</span></h1>
+<p class="subtitle">El turismo y la hotelería son motores clave de la economía colombiana. Conoce nuestro camino formativo: Técnico → Tecnólogo → Profesional.</p>
+<a class="cta" href="#tecnico" aria-label="Explorar programas">Explorar programas →</a>
+</div>
+</header>
+
+<div class="video-container">
+    <h2>Conoce Nuestro Programa</h2>
+    <video width="100%" height="auto" controls>
+        <source src="denominacion.mp4" type="video/mp4">
+        Tu navegador no soporta el video.
+    </video>
+</div>
+
+<div class="dots" aria-hidden="true">
+<span class="dot" data-target="#tecnico"></span>
+<span class="dot" data-target="#tecnologo"></span>
+<span class="dot" data-target="#profesional"></span>
+</div>
+<main>
+<section id="tecnico" class="panel" aria-labelledby="h-tec">
+<article class="card">
+<div class="card-header">
+<div>
+<h2 id="h-tec">Técnica Profesional en Operación de Procesos Administrativos en Empresas Turísticas y Hoteleras</h2>
+<p>Formación con enfoque <strong>operativo y asistencial</strong>, prácticas <strong>sostenibles</strong> y <strong>gestión administrativa</strong> en organizaciones turísticas y hoteleras.</p>
+<div class="meta" style="margin-top:12px">
+<span class="pill">Créditos: 67</span>
+<span class="pill">Duración: 4 semestres</span>
+<span class="pill">Modalidad: Presencial (Bogotá D.C) y virtual* </span>
+<span class="pill" title="Sujeto a registro calificado">*Registro calificado</span>
+</div>
+</div>
+<div class="media">
+<img alt="Recepción de hotel moderna" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop" />
+</div>
+</div>
+<div class="card-body">
+<div class="grid">
+<div>
+<h3>Salidas ocupacionales</h3>
+<ul>
+<li>Auxiliar administrativo en empresas turísticas y hoteleras.</li>
+<li>Auxiliar financiero en organizaciones turísticas y hoteleras.</li>
+<li>Auxiliar en promoción y venta de productos y servicios hoteleros.</li>
+</ul>
+</div>
+<div>
+<h3>Competencias del egresado</h3>
+<ul>
+<li>Apoyar la operación de procesos administrativos en hotelería y turismo.</li>
+<li>Manejar herramientas tecnológicas para optimizar la gestión de datos.</li>
+<li>Registrar las operaciones contables de empresas turísticas y hoteleras.</li>
+</ul>
+</div>
+</div>
+<details style="margin-top:18px">
+<summary>Plan de estudios (Componente disciplinar)</summary>
+<ul>
+<li>Introducción a la Hotelería y Turismo</li>
+<li>Contabilidad Hotelera y Costos Aplicados</li>
+<li>Aplicación de Software GDS SABRE</li>
+<li>Procesos Administrativos de Empresas Turísticas y Hoteleras</li>
+<li>Sistemas de Información Turística y Hotelera</li>
+</ul>
+</details>
+</div>
+</article>
+</section>
+<section id="tecnologo" class="panel" aria-labelledby="h-tecno">
+<article class="card">
+<div class="card-header">
+<div>
+<h2 id="h-tecno">Tecnología en Gestión Administrativa en Empresas Turísticas y Hoteleras</h2>
+<p>Soluciones <strong>complementarias, innovadoras y propositivas</strong> para aportar a la ventaja competitiva de la organización.</p>
+<div class="meta" style="margin-top:12px">
+<span class="pill">Créditos: 102</span>
+<span class="pill">Duración: 6 semestres (incluye el ciclo técnico)</span>
+<span class="pill">Modalidad: Presencial (Bogotá D.C) y virtual*</span>
+</div>
+</div>
+<div class="media">
+<img alt="Centro de convenciones y eventos" src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1200&auto=format&fit=crop" />
+</div>
+</div>
+<div class="card-body">
+<div class="grid">
+<div>
+<h3>Salidas ocupacionales</h3>
+<ul>
+<li>Coordinador de eventos, congresos y convenciones.</li>
+<li>Coordinador de logística de eventos.</li>
+<li>Coordinador de servicio al huésped.</li>
+<li>Coordinador y supervisor de alojamiento.</li>
+</ul>
+</div>
+<div>
+<h3>Competencias del egresado</h3>
+<ul>
+<li>Programar y organizar actividades en empresas turísticas y hoteleras.</li>
+<li>Coordinar la logística de eventos, aplicando protocolos y gestión de presupuestos.</li>
+<li>Diseñar e implementar estrategias de servicio al cliente con altos estándares de calidad.</li>
+</ul>
+</div>
+</div>
+<details style="margin-top:18px">
+<summary>Plan de estudios (Componente disciplinar)</summary>
+<ul>
+<li>Gestión de Calidad Turística</li>
+<li>Analítica de Datos</li>
+<li>Gestión de Establecimientos de Alimentos y Bebidas</li>
+<li>Gestión de Eventos</li>
+<li>Investigación de Mercados</li>
+</ul>
+</details>
+</div>
+</article>
+</section>
+<section id="profesional" class="panel" aria-labelledby="h-prof">
+<article class="card">
+<div class="card-header">
+<div>
+<h2 id="h-prof">Administración de Empresas Turísticas y Hoteleras</h2>
+<p>Integra <strong>principios gerenciales</strong> con contenidos del sector para optimizar las funciones de <strong>planeación, organización, dirección y control</strong>.</p>
+<div class="meta" style="margin-top:12px">
+<span class="pill">Créditos: 155</span>
+<span class="pill">Duración: 9 semestres (incluye niveles previos)</span>
+<span class="pill">Modalidad: Presencial (Bogotá D.C) y virtual*</span>
+</div>
+</div>
+<div class="media">
+<img alt="Valle de Cocora, Colombia" src="https://images.unsplash.com/photo-1605142859862-978be7eba909?q=80&w=1400&auto=format&fit=crop" />
+</div>
+</div>
+<div class="card-body">
+<div class="grid">
+<div>
+<h3>Salidas ocupacionales</h3>
+<ul>
+<li>Administrador de Empresas Turísticas y Hoteleras.</li>
+<li>Administrador de agencias de viajes y turismo.</li>
+<li>Gerente de establecimientos hoteleros.</li>
+<li>Gerente de restaurante o empresas de catering.</li>
+</ul>
+</div>
+<div>
+<h3>Competencias del egresado</h3>
+<ul>
+<li>Coordinar actividades de dirección y control para mejorar el desempeño competitivo.</li>
+<li>Formular estrategias sostenibles en el sector turístico y hotelero.</li>
+<li>Gerenciar la estrategia integral de empresas turísticas y hoteleras.</li>
+</ul>
+</div>
+</div>
+<details style="margin-top:18px">
+<summary>Plan de estudios (Componente disciplinar)</summary>
+<ul>
+<li>Sistemas de Información Gerencial</li>
+<li>Gestión Sostenible del Turismo</li>
+<li>Diseño de Productos y Experiencias Turísticas</li>
+<li>Gerencia de Organizaciones Turísticas y Hoteleras</li>
+<li>Gerencia de Mercadeo Turístico y Hotelero</li>
+</ul>
+</details>
+</div
